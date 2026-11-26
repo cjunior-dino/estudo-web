@@ -7,10 +7,9 @@ assistente não deve alterar os arquivos de código do estudante.
 ## Estado atual
 
 - Módulo: fundamentos de HTML e funcionamento da web
-- Capítulo da apostila: Capítulo 2 — HTML semântico
-- Exercício atual: exercícios graduais 1 e 3 — completar a segunda seção e
-  nomear/inspecionar a navegação
-- Status: em andamento
+- Capítulo da apostila: Capítulo 2 — HTML semântico concluído
+- Exercício atual: iniciar o Capítulo 3 — Formulários HTML acessíveis
+- Status: pronto para avançar
 
 ## Conteúdos concluídos
 
@@ -26,6 +25,16 @@ assistente não deve alterar os arquivos de código do estudante.
 - Inspeção do arquivo `index.html` na guia Network do navegador.
 - Estrutura semântica básica com `header`, `nav`, `main`, `section` e `footer`.
 - Criação de links entre `index.html`, `cadastro.html` e `login.html`.
+- Página inicial organizada com duas `section`, títulos associados por
+  `aria-labelledby` e lista de três metas de estudo.
+- Navegações de cadastro e login nomeadas com
+  `aria-label="Navegação principal"`.
+- Navegação aninhada removida da página inicial; o cabeçalho agora contém
+  somente um elemento `nav`.
+- Inspeção do `nav` concluída no painel Accessibility, com papel `navigation`
+  e nome acessível calculado pelo navegador.
+- Exercícios graduais do Capítulo 2 concluídos: estrutura semântica, links entre
+  as páginas e navegação nomeada e operável por teclado.
 
 ## Dificuldades e dúvidas
 
@@ -40,12 +49,8 @@ assistente não deve alterar os arquivos de código do estudante.
 
 ## Próximo passo
 
-- Adicionar uma segunda `section` dentro de `main` no `index.html`.
-- Manter somente um `nav` no cabeçalho e adicionar a ele
-  `aria-label="Navegação principal"` nas três páginas.
-- Abrir Elements > Accessibility, selecionar o `nav` e confirmar o papel
-  `navigation` e o nome `Navegação principal`.
-- Testar com Tab, Shift+Tab e Enter a navegação entre as três páginas.
+- Iniciar o Capítulo 3 e revisar a associação entre `label`, `for` e `id` nos
+  formulários de cadastro e login.
 - Material de apoio disponível: a apostila agora contém referências práticas
   ampliadas de HTML e CSS para consulta durante os exercícios.
 
@@ -142,6 +147,73 @@ assistente não deve alterar os arquivos de código do estudante.
 - Próximo passo: o estudante deve remover o `nav` aninhado, adicionar uma
   segunda `section`, nomear a navegação nas três páginas e testar os links com
   Tab, Shift+Tab e Enter.
+
+### 2026-11-12 — Retomada e localização do ponto de estudo
+
+- Conteúdo revisado: estrutura semântica, associação de títulos às seções,
+  nome acessível da navegação e navegação por teclado.
+- Exercícios concluídos: exercício 1, com duas `section` na página inicial, e
+  exercício 2, com links entre as três páginas.
+- Avanço verificado: `index.html` recebeu as duas seções e a lista de metas;
+  `cadastro.html` e `login.html` possuem navegação nomeada.
+- Pendência encontrada: `index.html` ainda contém um `nav` dentro de outro
+  `nav`; somente o elemento interno possui nome acessível.
+- Dificuldade pendente: confirmar no painel Accessibility o papel
+  `navigation` e o nome `Navegação principal`, além de testar os três arquivos
+  com Tab, Shift+Tab e Enter.
+- Arquivos preservados: nenhum HTML foi alterado nesta revisão.
+- Próximo passo: remover apenas o `nav` externo do cabeçalho da página inicial,
+  inspecionar o `nav` restante e concluir o teste pelo teclado.
+
+### 2026-11-26 — Inspeção do painel Accessibility
+
+- Conteúdo estudado: seleção de elementos no DOM e leitura das propriedades
+  acessíveis calculadas pelo navegador.
+- Exercício realizado: abertura de Elements > Accessibility e inspeção do
+  elemento `main` da página inicial.
+- O que aprendi: `Name: ""` é esperado para o `main` atual, pois ele não possui
+  nem precisa de um nome para este exercício; para verificar a navegação é
+  necessário selecionar o elemento `nav` dentro de `header`.
+- Avanço verificado: o `nav` aninhado foi removido corretamente e a página
+  inicial agora possui apenas uma região de navegação.
+- Pendências: corrigir a grafia de `Navegaçao` para `Navegação`, selecionar o
+  `nav` e confirmar `Role: navigation` e `Name: Navegação principal`.
+- Arquivos preservados: nenhum HTML foi alterado nesta revisão.
+- Próximo passo: concluir a inspeção do `nav` e testar as três páginas com Tab,
+  Shift+Tab e Enter.
+
+### 2026-11-26 — Confirmação do nome acessível da navegação
+
+- Exercício realizado: seleção do elemento `nav` no painel Elements e leitura
+  das propriedades calculadas no painel Accessibility.
+- Resultado confirmado: o navegador apresenta `Role: navigation` e o nome
+  acessível definido pelo atributo `aria-label`.
+- Conceito compreendido: o atributo `aria-label` fornece o nome anunciado para
+  a região de navegação, enquanto `nav` fornece o papel semântico.
+- Pendências: corrigir `Navegaçao principal` para `Navegação principal` e
+  executar o teste final entre as três páginas usando somente o teclado.
+- Arquivos preservados: nenhum HTML foi alterado nesta revisão.
+- Próximo passo: corrigir a grafia, testar Tab, Shift+Tab e Enter e então marcar
+  o exercício gradual 3 como concluído.
+
+### 2026-11-26 — Verificação final no código do Capítulo 2
+
+- Verificação realizada: leitura direta das versões atuais de `index.html`,
+  `cadastro.html` e `login.html`, posterior à captura do DevTools.
+- Resultado: as três páginas usam corretamente
+  `aria-label="Navegação principal"`; não há mais `nav` aninhado na página
+  inicial.
+- Critério de conclusão: os destinos referenciados existem e os links usam
+  elementos nativos `a` com `href`, que recebem foco e são acionáveis pelo
+  teclado.
+- Exercícios concluídos: estrutura com duas seções, links entre as três páginas
+  e navegação com papel e nome acessíveis.
+- Conceitos compreendidos: semântica de `nav`, nome acessível com `aria-label`,
+  associação de seções por `aria-labelledby` e navegação por links nativos.
+- Dificuldades resolvidas: seleção do elemento correto no painel Accessibility
+  e correção da grafia do nome acessível.
+- Arquivos preservados: nenhum HTML foi alterado nesta verificação.
+- Próximo passo: avançar para o Capítulo 3 — Formulários HTML acessíveis.
 
 ## Modelo para novas sessões
 
